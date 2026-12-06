@@ -2,7 +2,6 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { LoadingIndicator } from "@/components/application/loading-indicator/loading-indicator";
 
 /**
- * Application UI → Loading Indicator
  *
  * Nimbus-themed spinners. The `type` prop selects the visual style
  * (`line-simple`, `line-spinner`, `dot-circle`); `size` scales it from

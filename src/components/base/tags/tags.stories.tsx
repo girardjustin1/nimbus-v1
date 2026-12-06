@@ -2,7 +2,6 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Tag, TagGroup, TagList } from "@/components/base/tags/tags";
 
 /**
- * Components → Tags
  * Selectable / removable labels built on React Aria's TagGroup. The Nimbus
  * theme is applied globally, so the dot, checkbox, and count accents are
  * already brand-styled.

@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 /**
- * Styles → Shape
  * The corner-radius scale from the theme (--radius-*).
  */
 const meta = {

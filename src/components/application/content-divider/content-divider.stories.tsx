@@ -3,7 +3,6 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { ContentDivider } from "@/components/application/content-divider/content-divider";
 
 /**
- * Application UI → Dividers
  *
  * Nimbus-themed content divider. The `type` prop switches between the three
  * supported layouts — `single-line` (a centered label flanked by rules),

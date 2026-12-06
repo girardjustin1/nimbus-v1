@@ -3,7 +3,6 @@ import { Cell, Legend, Pie, PieChart, ResponsiveContainer, Tooltip } from "recha
 import { ChartLegendContent, ChartTooltipContent } from "@/components/application/charts/charts-base";
 
 /**
- * Application UI → Pie Charts
  *
  * Recharts-based pie/donut charts wired up with the Nimbus chart helpers
  * (`ChartTooltipContent`, `ChartLegendContent`). Slice colors reference the brand

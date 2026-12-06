@@ -2,7 +2,6 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { RadioButton, RadioGroup } from "@/components/base/radio-buttons/radio-buttons";
 
 /**
- * Components → Radio Buttons
  * Staging's look (26 Oct): a very light grey ring when off; a thin teal ring, white gap and solid teal dot when selected. Sizing is set on the
  * RadioGroup and shared with its RadioButton children via context.
  */

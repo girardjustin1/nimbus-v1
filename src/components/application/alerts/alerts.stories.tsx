@@ -2,7 +2,6 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { AlertFloating, AlertFullWidth } from "@/components/application/alerts/alerts";
 
 /**
- * Application UI → Alerts
  *
  * Nimbus-themed inline alerts. These render with the Nimbus theme (pink brand,
  * teal secondary) out of the box — just supply a title, description, and the

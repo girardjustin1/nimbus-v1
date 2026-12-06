@@ -1,10 +1,11 @@
 import heroArt from "./art/hero-app.jpg";
+import deviceCampaigns from "./devices/app-campaigns.jpg";
+import devicePi from "./devices/app-pi.jpg";
+import deviceRealtime from "./devices/app-realtime.jpg";
 import shotBlocking from "./screens/app-blocking.jpg";
-import shotCampaigns from "./screens/app-campaigns.jpg";
 import shotDemand from "./screens/app-demand.jpg";
 import shotOverview from "./screens/app-overview.jpg";
 import shotPi from "./screens/app-pi.jpg";
-import shotRealtime from "./screens/app-realtime.jpg";
 import shotSettings from "./screens/app-settings.jpg";
 import { proto, story } from "./tokens";
 import { CardGrid, Cta, CtaRow, Hero, MiniCard, ShotCard } from "./ui";
@@ -35,9 +36,9 @@ export const OverviewHero = () => (
             </CtaRow>
         }
         shots={[
-            { src: shotPi, label: "Performance Insights", href: proto(APP, "pi-query-line") },
-            { src: shotRealtime, label: "Realtime dashboard", href: proto(APP, "realtime") },
-            { src: shotCampaigns, label: "Manage campaigns", href: proto(APP, "campaigns") },
+            { src: devicePi, label: "Performance Insights", href: proto(APP, "pi-query-line") },
+            { src: deviceRealtime, label: "Realtime dashboard", href: proto(APP, "realtime") },
+            { src: deviceCampaigns, label: "Manage campaigns", href: proto(APP, "campaigns") },
         ]}
         caption="Live screens from the full application prototype. Every publisher, partner and figure is fictional."
     />
@@ -124,14 +125,14 @@ export const Folders = () => (
         <MiniCard eyebrow="1 · You are here" title="Start Here" tone="warm">
             This page, the style guide, the process and roadmap, and how to review.
         </MiniCard>
-        <MiniCard eyebrow="2" title="Transition" href={story("transition-overview--docs")} cta="See the current round" tone="warm">
-            Product's lists of changes, round by round, and who owes what until Storybook is final.
-        </MiniCard>
-        <MiniCard eyebrow="3" title="Prototypes" href={story("prototypes-full-application-screen-index--docs")} cta="Open the screen index" tone="warm">
+        <MiniCard eyebrow="2" title="Prototypes" href={story("prototypes-full-application-screen-index--docs")} cta="Open the screen index" tone="warm">
             The full application, one story per state, and the Deal Activation System's six rounds.
         </MiniCard>
-        <MiniCard eyebrow="4" title="Design System" href={story("design-system-nimbus-tokens-overview--docs")} cta="See the tokens" tone="warm">
+        <MiniCard eyebrow="3" title="Design System" href={story("design-system-nimbus-tokens-overview--docs")} cta="See the tokens" tone="warm">
             Styles, Nimbus tokens, base components, application UI and the chart library.
+        </MiniCard>
+        <MiniCard eyebrow="4" title="Transition" href={story("transition-overview--docs")} cta="See the current round" tone="warm">
+            Product's lists of changes, round by round, and who owes what until Storybook is final.
         </MiniCard>
         <MiniCard eyebrow="5" title="Reviews" href={story("reviews-nov-13-·-full-application-summary--docs")} cta="Open the latest" tone="warm">
             Every review with product, newest first. Each opens on a summary: decisions and what was left open.

@@ -12,7 +12,6 @@ const Trail = () => (
 );
 
 /**
- * Components → Breadcrumbs
  * Nimbus breadcrumbs, Nimbus-themed (current item uses the teal brand color).
  */
 const meta = {

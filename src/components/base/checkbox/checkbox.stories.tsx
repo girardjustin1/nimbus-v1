@@ -2,7 +2,6 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Checkbox } from "@/components/base/checkbox/checkbox";
 
 /**
- * Components → Checkbox
  * Staging's look (26 Oct): white with a grey border when unticked; pale teal fill, teal-grey border and a teal check when ticked or indeterminate; warm grey when disabled.
  */
 const meta = {

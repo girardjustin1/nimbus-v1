@@ -14,6 +14,10 @@ const config: StorybookConfig = {
   ],
   // legacy-redirects.js: where every pre-regroup story id lives now.
   "staticDirs": ["./static"],
-  "framework": "@storybook/react-vite"
+  "framework": "@storybook/react-vite",
+  // A design showcase, not an onboarding flow: no "what's new" toast and no
+  // "become an expert" checklist in the sidebar.
+  "core": { "disableWhatsNewNotifications": true },
+  "features": { "sidebarOnboardingChecklist": false }
 };
 export default config;

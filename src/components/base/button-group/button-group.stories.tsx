@@ -3,7 +3,6 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { ButtonGroup, ButtonGroupItem } from "@/components/base/button-group/button-group";
 
 /**
- * Components → Button Group
  * A single-select segmented control built on React Aria's ToggleButtonGroup.
  * The Nimbus theme styles the selected/hover states globally.
  */

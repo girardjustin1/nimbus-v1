@@ -3,7 +3,6 @@ import { ArrowLeft, ArrowRight } from "@untitledui/icons";
 import { Carousel } from "@/components/application/carousel/carousel-base";
 
 /**
- * Application UI → Carousel
  *
  * Embla-based carousel composed from the Nimbus `Carousel` compound components
  * (`Root`, `Content`, `Item`, `PrevTrigger`, `NextTrigger`, `IndicatorGroup`,

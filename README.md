@@ -4,33 +4,122 @@
 
 # Nimbus Design System
 
-The single source of truth for the **Nimbus** brand: design tokens, foundations,
-reusable UI components, application patterns, full product screens, and clickable
-product prototypes. Everything is themed from the Nimbus Figma token export.
+One design system for the whole Nimbus publisher dashboard: the tokens, components and
+rules, and all 92 screens of the product rebuilt on them, in a Storybook you can open
+and click through.
 
-Built with **React 19 · TypeScript · Tailwind CSS v4 · React Aria · Recharts ·
-Storybook 10 · Vite.**
+### [Open the live Storybook →](https://girardjustin1.github.io/nimbus-v1/)
 
-## 🔗 Open it
+Sister system: [Nimbus Blog Design](https://girardjustin1.github.io/nimbus-webflow/),
+the design system for the Nimbus blog and website.
+
+---
+
+## 📖 The case, briefly
+
+**The problem.** The dashboard had no design source of truth. Each area grew its own
+styles, so the same table, field or tab looked different from page to page.
+
+**What was built.** One style guide, a token set generated from the Nimbus Figma
+export, and a component library. Then every screen of the dashboard was rebuilt on
+them as a clickable prototype that keeps the live product's structure and wording, so
+the only thing that differs is styling.
+
+**How it was agreed.** The rules were settled with the product team in review rounds,
+starting with one area (the Deal Activation System, six rounds) and then applied to
+the whole application. Every review is kept: what was shown, what was decided and what
+was left open.
+
+**Where it goes next.** Storybook is where a style is agreed before anything is
+ported. The Transition section tracks, round by round, how the agreed styles reach the
+live dashboard.
+
+| | |
+| --- | --- |
+| **92** screens | the full application prototype, across **7** product areas |
+| **19** base components | buttons, inputs, selects, toggles and the rest of the form kit |
+| **23** application patterns | tables, navigation, modals, filter bars, date pickers and more |
+| **15** chart types | one chart library on the same tokens |
+| **7** reviews | each recorded with a summary, the changes, and the options compared |
+| **885** pages and stories | everything above, documented in one Storybook |
+
+## 🧭 Start here
+
+New to it? This path takes about ten minutes, from the whole to the detail.
+
+1. **[Overview](https://girardjustin1.github.io/nimbus-v1/?path=/docs/start-here-overview--docs)**: what this is, with live screens from
+   each area of the product.
+2. **[The full application](https://girardjustin1.github.io/nimbus-v1/app/)**: the prototype itself. Click through the
+   dashboard as a publisher would. The
+   [screen index](https://girardjustin1.github.io/nimbus-v1/?path=/docs/prototypes-full-application-screen-index--docs) lists every screen.
+3. **[Style guide](https://girardjustin1.github.io/nimbus-v1/?path=/docs/start-here-style-guide--docs)**: the rules for type, colour,
+   tables, reporting pages, controls, charts and copy, each shown on a real screen.
+4. **[Tokens](https://girardjustin1.github.io/nimbus-v1/?path=/docs/design-system-nimbus-tokens-overview--docs)** and components: the
+   detail. A good first component is the
+   [app navigation sidebar](https://girardjustin1.github.io/nimbus-v1/?path=/docs/design-system-application-ui-app-navigation-sidebar--docs).
+5. **[The six DAS rounds](https://girardjustin1.github.io/nimbus-v1/?path=/docs/prototypes-deal-activation-system-rounds--docs)** and
+   **[Process & roadmap](https://girardjustin1.github.io/nimbus-v1/?path=/docs/start-here-process-roadmap--docs)**: how the rules were
+   reached and what comes next.
+
+## 🗺️ Map of the Storybook
+
+Seven sections in the sidebar. The first three are open when you arrive. The last four
+hold the process and the history, and start closed.
+
+| Section | What's inside |
+| --- | --- |
+| **Start Here** | Overview · Style guide · Process & roadmap · How to review |
+| **Prototypes** | **Full application**: a screen index, then one folder per page with a story per state (Reporting, Demand, Deal Activation System, AdOps, SDK & Docs, Finance, Settings). **Performance Insights**: the rounds and the research behind them. **Deal Activation System**: the six rounds, the Campaign Setup spec, and every component on the setup page |
+| **Design System** | Styles (colour, typography, icons, elevation, shape, logos) · Nimbus Tokens · Base Components · Application UI · Chart library · Imagery · Account Login |
+| **Transition** | How the reviewed styles reach the dashboard: an overview of the loop and the rules, then one folder per round of product's changes. Round 1 holds a summary, the list of changes, before and after, the style guide, the components and the screens |
+| **Reviews** | One folder per review with product, newest first, named `<date> · <topic>`. Each has the same pages: **Summary** (what was reviewed, decisions, what was left open), **Walkthrough** where there is one, **Changes** (before and after) and **Concepts** where options were compared |
+| **Research** | Typography Audit · Typography Rules · Table audit · Engineering constraints |
+| **Archive** | Earlier work that has been replaced, kept viewable: App Screens, DAS early concepts, the DAS Studio concept, Performance Insights concepts. *About the archive* says what replaced each |
+
+## 🎨 The system: brand & tokens
+
+The theme is generated from the Nimbus design tokens in `reference/styles/` and
+applied in `src/styles/theme.css`:
+
+- **Brand:** pink primary (`#DA6EA3` / `--color-brand-500`) with teal (`#37B6B7`) as
+  the secondary / `_alt` accent. Deeper tones (`#A94579`, `#1F7F80`) are used where
+  white text needs accessible contrast.
+- **Neutrals:** a warm gray scale for surfaces, text and borders.
+- **Typography:** Proxima Nova on the Nimbus type scale (`text-md` 15px, `text-sm`
+  13px, `text-xl` 26px, display sizes up to 72px).
+- **Radius & spacing:** Nimbus token values (e.g. `radius-md` 8px).
+
+Light and dark modes are both defined. Reuse the theme classes (`bg-brand-solid`,
+`text-primary`, `border-secondary`, `text-md`, …) and new work inherits the brand
+automatically.
+
+## 🤝 Sister system
+
+**Nimbus Blog Design** is the design system for the Nimbus blog and website, built for
+Webflow. The two share the Nimbus brand: this one covers the product dashboard, that
+one covers the blog.
+
+- Live: [girardjustin1.github.io/nimbus-webflow](https://girardjustin1.github.io/nimbus-webflow/)
+- Repo: [github.com/girardjustin1/nimbus-webflow](https://github.com/girardjustin1/nimbus-webflow)
+
+## 🔗 Every link
+
+The same site is published to two hosts. GitHub Pages is the primary; Netlify builds
+the same site and is the backup. If one is behind (for example during a GitHub Actions
+outage), use the other.
 
 | What | GitHub Pages (primary) | Netlify (backup) | Local |
 | --- | --- | --- | --- |
 | **Storybook** (design system) | [girardjustin1.github.io/nimbus-v1](https://girardjustin1.github.io/nimbus-v1/) | [nimbus-ds-v1.netlify.app](https://nimbus-ds-v1.netlify.app/) | `npm run storybook` → http://localhost:6006 |
+| **Prototype: Full application** | […/nimbus-v1/app/](https://girardjustin1.github.io/nimbus-v1/app/) | […netlify.app/app/](https://nimbus-ds-v1.netlify.app/app/) | `npm run proto:dev` → http://localhost:5195/app/ |
 | **Prototype: Deal Activation System** | […/nimbus-v1/das/](https://girardjustin1.github.io/nimbus-v1/das/) | […netlify.app/das/](https://nimbus-ds-v1.netlify.app/das/) | `npm run proto:dev` → http://localhost:5195/das/ |
 | **Prototype: Performance Insights** | […/nimbus-v1/performance-insights/](https://girardjustin1.github.io/nimbus-v1/performance-insights/) | […netlify.app/performance-insights/](https://nimbus-ds-v1.netlify.app/performance-insights/) | `npm run proto:dev` → http://localhost:5195/performance-insights/ |
 | **Prototype: DAS Studio** | […/nimbus-v1/das-studio/](https://girardjustin1.github.io/nimbus-v1/das-studio/) | […netlify.app/das-studio/](https://nimbus-ds-v1.netlify.app/das-studio/) | `npm run proto:dev` → http://localhost:5195/das-studio/ |
 
-Start with the **[Start Here overview](https://girardjustin1.github.io/nimbus-v1/?path=/docs/start-here-overview--docs)**
-page in Storybook. It gives a guided overview and links to every prototype.
-
 Everything on `main` deploys automatically to both hosts. Merge to `main`, and a couple
-of minutes later the links above show the new version. GitHub Pages is the primary;
-Netlify builds the same site and is the backup. If one is behind (for example during a
-GitHub Actions outage), use the other.
+of minutes later the links above show the new version.
 
----
-
-## 🧪 Active prototypes
+## 🧪 The prototypes in detail
 
 Prototypes are standalone apps, separate from Storybook, built from the same
 components. Each has its own URL, a toolbar to switch screens and versions, and a
@@ -125,48 +214,10 @@ starts from that screen's sample state.
 
 ---
 
-## 📚 What's in Storybook
+# For contributors
 
-Seven folders, in the order you'd read them.
-
-| Folder | What's inside |
-| --- | --- |
-| **Start Here** | Overview · Style guide · Process & roadmap · How to review |
-| **Transition** | How the reviewed styles reach the dashboard: *Overview* (the loop, who owes what, the rules) and one page per round of product's changes. Each round is a folder; Round 1 holds *Summary* (every finding by R1 number, and the open questions), *Changes* (product's list), *Before and after* (v1 next to v2 for each item, pictures from `scripts/capture-round-1-shots.mjs`), *Style guide* (each item's current style read from staging, next to v1 and v2, with v2's tokens), *Components* (each Round 1 component rendered from v1 and from v2) and *Screens* (the v2 prototype's screens). Round 1's values live in `src/pages/transition/round-1-styles.ts`, which v2 (`prototypes/app/v2`) reads. The list lives in `src/pages/transition/data.ts`; `npm run monday:export` writes the file that is imported into the monday.com board |
-| **Prototypes** | **Full application**: a screen index, then one folder per page with a story per state (Reporting, Demand, Deal Activation System, AdOps, SDK & Docs, Finance, Settings). **Deal Activation System**: the six rounds, the Campaign Setup spec, and every component on the setup page |
-| **Design System** | Styles · Nimbus Tokens · Base Components · Application UI · Chart library · Imagery · Account Login |
-| **Reviews** | One folder per review with product, newest first, named `<date> · <topic>`. Each has the same pages: **Summary** (what was reviewed, decisions, what was left open), **Walkthrough** where there is one, **Changes** (before and after) and **Concepts** where options were compared |
-| **Research** | Typography Audit · Typography Rules · Table audit · Engineering constraints |
-| **Archive** | Earlier work that has been replaced, kept viewable: App Screens, DAS early concepts, the DAS Studio concept, Performance Insights concepts. *About the archive* says what replaced each |
-
-Three rules keep it tidy:
-
-- **One home per fact.** Process lives in *Process & roadmap*, rules in the *Style guide*,
-  what a review decided in that review's *Summary*. Other pages link there.
-- **Archive, don't delete.** Move a replaced page under `Archive/` and open it with the
-  `Archived` note (`src/pages/intro/ui.tsx`) pointing at what replaced it.
-- **Old links keep working.** Every story id that was public before the 14 Nov 2026
-  regroup is listed in `.storybook/static/legacy-redirects.js`. If you rename a page,
-  add its old id there.
-
-## 🎨 Brand & tokens
-
-The theme is generated from the Nimbus design tokens in `reference/styles/` and
-applied in `src/styles/theme.css`:
-
-- **Brand:** pink primary (`#DA6EA3` / `--color-brand-500`) with teal (`#37B6B7`) as
-  the secondary / `_alt` accent. Deeper tones (`#A94579`, `#1F7F80`) are used where
-  white text needs accessible contrast.
-- **Neutrals:** a warm gray scale for surfaces, text and borders.
-- **Typography:** Proxima Nova on the Nimbus type scale (`text-md` 15px, `text-sm`
-  13px, `text-xl` 26px, display sizes up to 72px).
-- **Radius & spacing:** Nimbus token values (e.g. `radius-md` 8px).
-
-Light and dark modes are both defined. Reuse the theme classes (`bg-brand-solid`,
-`text-primary`, `border-secondary`, `text-md`, …) and new work inherits the brand
-automatically.
-
----
+Built with **React 19 · TypeScript · Tailwind CSS v4 · React Aria · Recharts ·
+Storybook 10 · Vite.**
 
 ## 🚀 Getting started
 
@@ -243,7 +294,7 @@ Storybook tests need Playwright's Chromium once per machine:
 **Workflow:** branch off `main` → open a PR → CI must pass → merge → Pages redeploys.
 
 - **Add a component or screen.** Put it under `src/`, next to a `*.stories.tsx` with
-  `title: "<Folder>/<Section>/<Name>"`, where the folder is one of the six above. It shows
+  `title: "<Folder>/<Section>/<Name>"`, where the folder is one of the seven sections in the map above. It shows
   up there automatically.
   Sidebar order lives in `.storybook/preview.tsx`.
 - **Start a new prototype round.** Copy the latest version folder
@@ -265,6 +316,16 @@ Storybook tests need Playwright's Chromium once per machine:
 - **Prototype 3's setup inventory** (`src/pages/deal-activation-system/campaign-setup/`)
   imports the prototype's own components through `harness.tsx`. Change the component in
   `prototypes/das/v3/screens/` and the story follows.
+
+Three rules keep the Storybook tidy:
+
+- **One home per fact.** Process lives in *Process & roadmap*, rules in the *Style guide*,
+  what a review decided in that review's *Summary*. Other pages link there.
+- **Archive, don't delete.** Move a replaced page under `Archive/` and open it with the
+  `Archived` note (`src/pages/intro/ui.tsx`) pointing at what replaced it.
+- **Old links keep working.** Every story id that was public before the 14 Nov 2026
+  regroup is listed in `.storybook/static/legacy-redirects.js`. If you rename a page,
+  add its old id there.
 
 ## ✅ Quality checks
 

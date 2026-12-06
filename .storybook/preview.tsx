@@ -2,8 +2,8 @@ import type { Preview } from "@storybook/react-vite";
 // Import the Untitled UI + Nimbus design system styles (Tailwind + theme tokens)
 // so components render with the correct teal brand theme inside Storybook.
 import "../src/styles/globals.css";
-import { create } from "storybook/theming";
 import { installHashLinks } from "./hash-links";
+import { nimbusDocsTheme } from "./nimbus-chrome";
 
 // Anchor links on a docs page scroll to their target (see ./hash-links.ts).
 installHashLinks();
@@ -13,53 +13,27 @@ const preview: Preview = {
         // Docs pages read in Proxima Nova, the product's font (Storybook's default is Nunito Sans).
         // The Adobe Fonts kit loads in preview-head.html. Added 25 Nov 2026.
         docs: {
-            theme: create({
-                base: "light",
-                fontBase: '"proxima-nova", "Proxima Nova", Inter, -apple-system, "Segoe UI", Roboto, Arial, sans-serif',
-            }),
+            // nimbusDocsTheme adds the app body colours (6 Dec 2026); shared with Nimbus Blog Design.
+            theme: nimbusDocsTheme,
         },
         options: {
             storySort: {
                 method: "alphabetical",
-                // Seven folders, top to bottom (14 Nov cleanup; Transition added 17 Nov):
-                //   Start Here     what this is, the rules, the plan, how to review
+                // Seven folders, top to bottom. Reordered 6 Dec 2026 for a first-time visitor:
+                // the overview, then the work shown whole, then the system, then how it got here.
+                //   Start Here     the overview first, then the rules, the plan, how to review
+                //   Prototypes     the work, whole: the full application, then DAS
+                //   Design System  the detail: styles, tokens, components
                 //   Transition     product's lists, round by round, until Storybook is final
-                //   Prototypes     the screens: the full application, then DAS
-                //   Design System  what gets ported: styles, tokens, components
                 //   Reviews        one folder per review, newest first, same pages in each
                 //   Research       audits of the live product, engineering's constraints
                 //   Archive        superseded work, kept for reference
-                // Old addresses redirect to the new ones (public/legacy-redirects.js).
+                // The last four are the process and history; they start closed (manager.ts).
+                // Reordering changes no story id, so old addresses still redirect
+                // (static/legacy-redirects.js).
                 order: [
                     "Start Here",
                     ["Overview", "Style guide", "Process & roadmap", "How to review"],
-                    "Transition",
-                    [
-                        "Overview",
-                        "Round 1",
-                        [
-                            "Summary",
-                            "Changes",
-                            "Before and after",
-                            "Style guide",
-                            "Components",
-                            [
-                                "About",
-                                "Staff bar and page header",
-                                "Key metrics card",
-                                "Small upper case labels",
-                                "Realtime metric block",
-                                "Report controls",
-                                "Report table",
-                                "Buttons",
-                                "Section labels and form options",
-                            ],
-                            "Screens",
-                            ["Reporting", ["Key metrics", "Realtime dashboard", "Performance Insights", "Buyer breakdown", "Nimbus benchmarks"], "*"],
-                            "*",
-                        ],
-                        "*",
-                    ],
                     "Prototypes",
                     [
                         "Full application",
@@ -99,7 +73,7 @@ const preview: Preview = {
                     "Design System",
                     [
                         "Styles",
-                        ["Color", "Typography", "Icons", "Elevation", "Shape", "Logos"],
+                        ["Color", "Typography", "Icons", "Shape", "Elevation", "Logos"],
                         "Nimbus Tokens",
                         ["Overview", "*"],
                         "Base Components",
@@ -129,6 +103,33 @@ const preview: Preview = {
                         ["Assets", ["Goal Illustrations", "Ad Formats"]],
                         "Account Login",
                         ["Sign up", "Log in", "Forgot Password", "Verify Email"],
+                    ],
+                    "Transition",
+                    [
+                        "Overview",
+                        "Round 1",
+                        [
+                            "Summary",
+                            "Changes",
+                            "Before and after",
+                            "Style guide",
+                            "Components",
+                            [
+                                "About",
+                                "Staff bar and page header",
+                                "Key metrics card",
+                                "Small upper case labels",
+                                "Realtime metric block",
+                                "Report controls",
+                                "Report table",
+                                "Buttons",
+                                "Section labels and form options",
+                            ],
+                            "Screens",
+                            ["Reporting", ["Key metrics", "Realtime dashboard", "Performance Insights", "Buyer breakdown", "Nimbus benchmarks"], "*"],
+                            "*",
+                        ],
+                        "*",
                     ],
                     // Every review has the same pages, in this order: Summary, Walkthrough
                     // (where one was written), Changes, Concepts (where there were options).

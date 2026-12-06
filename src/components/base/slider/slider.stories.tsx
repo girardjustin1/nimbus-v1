@@ -2,7 +2,6 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Slider } from "@/components/base/slider/slider";
 
 /**
- * Components → Slider
  * Range slider built on React Aria's Slider. The filled track and handle use
  * the Nimbus brand-solid (teal) token applied globally.
  */

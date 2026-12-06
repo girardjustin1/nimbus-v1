@@ -81,7 +81,6 @@ import { NimbusBrandIcons as NimbusBrandIconsPage } from "./nimbus-brand-icons/n
 type IconType = FC<{ className?: string }>;
 
 /**
- * Styles → Icons
  * A working set from @untitledui/icons for the Nimbus site — grouped by use.
  * Icons inherit color via currentColor (shown here in the brand teal).
  */
