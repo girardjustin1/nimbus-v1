@@ -3,7 +3,6 @@ import { BarChartSquare02, Grid01, Settings01, Users01 } from "@untitledui/icons
 import { Tabs } from "@/components/application/tabs/tabs";
 
 /**
- * Application UI → Tabs
  *
  * Nimbus-themed tabs. The theme is applied globally, so the selected/hover
  * states pick up the Nimbus teal brand automatically. The `type` prop on

@@ -4,7 +4,6 @@ import { EmptyState } from "@/components/application/empty-state/empty-state";
 import { Button } from "@/components/base/buttons/button";
 
 /**
- * Application UI → Empty State
  *
  * Nimbus-themed empty states for "no data" scenarios. Built from compound
  * sub-components: `EmptyState.Header`, `EmptyState.FeaturedIcon` /

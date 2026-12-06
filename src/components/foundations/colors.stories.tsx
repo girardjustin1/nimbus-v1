@@ -3,7 +3,6 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { colorScales, type ColorStep } from "./color-scales.data";
 
 /**
- * Foundations → Colors
  * Rendered directly from the theme variables in `src/styles/theme.css`, which
  * come from the Nimbus Figma token export (reference/styles).
  * Brand = pink (primary) with teal as the secondary / _alt accent.

@@ -4,7 +4,6 @@ import { Progress } from "@/components/application/progress-steps/progress-steps
 import type { ProgressFeaturedIconType, ProgressIconType } from "@/components/application/progress-steps/progress-types";
 
 /**
- * Application UI → Progress Steps
  *
  * Nimbus-themed progress steppers. The theme is applied globally, so the
  * completed/current step markers, connectors, and brand text pick up the

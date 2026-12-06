@@ -9,3 +9,83 @@
         }
     })();
 </script>
+
+<!-- Proxima Nova for the sidebar and toolbar too (Adobe Fonts kit, the same one preview-head.html loads). -->
+<link rel="preconnect" href="https://use.typekit.net" crossorigin />
+<link rel="stylesheet" href="https://use.typekit.net/ggt3buy.css" />
+
+<!-- ============================================================================
+     Nimbus Storybook chrome: the sidebar wears the product's dark app navigation.
+     Shared by both Nimbus Storybooks. Values match global-nav.tsx:
+       bg #0a0d12 · text #a4a7ae · dividers #535862 · active teal #37b6b7
+     Only the PRODUCT LABEL line below differs between the two Storybooks.
+     ============================================================================ -->
+<style id="nimbus-chrome">
+    :root {
+        --nimbus-nav-bg: #0a0d12;
+        --nimbus-nav-text: #a4a7ae;
+        --nimbus-nav-divider: #535862;
+        --nimbus-nav-active: #37b6b7;
+        /* PRODUCT LABEL — the one line that differs: "Design System" or "Blog Design". */
+        --nimbus-product-label: "Design System";
+    }
+
+    /* ---- Brand: Nimbus wordmark + product label ---------------------------- */
+    .sidebar-header { align-items: center; padding-top: 4px; padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--nimbus-nav-divider); }
+    .sidebar-header > div:first-of-type { margin-right: 0; }
+    .sidebar-header > div:first-of-type > a {
+        display: flex; align-items: center; gap: 10px; padding: 4px 2px; margin: 0; border: 0;
+        color: #fff; text-decoration: none;
+    }
+    .sidebar-header > div:first-of-type > a img { display: block; height: 22px; width: auto; max-width: none; }
+    .sidebar-header > div:first-of-type > a::after {
+        content: var(--nimbus-product-label);
+        padding-left: 10px; border-left: 1px solid var(--nimbus-nav-divider);
+        font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.02em; white-space: nowrap;
+        color: var(--nimbus-nav-text);
+    }
+    .sidebar-header button, .sidebar-header button svg { color: var(--nimbus-nav-text); }
+    .sidebar-header button:hover, .sidebar-header button:hover svg { color: #fff; background: rgba(255, 255, 255, 0.06); }
+
+    /* ---- Search ------------------------------------------------------------- */
+    .search-field { background: rgba(255, 255, 255, 0.04) !important; border-color: var(--nimbus-nav-divider) !important; box-shadow: none !important; color: #fff; }
+    .search-field:focus-within { border-color: var(--nimbus-nav-active) !important; box-shadow: 0 0 0 1px var(--nimbus-nav-active) !important; }
+    .search-field input { color: #fff !important; }
+    .search-field input::placeholder { color: var(--nimbus-nav-text) !important; opacity: 1; }
+    .search-field svg, .search-field code, .search-field code span, .search-field button { color: var(--nimbus-nav-text) !important; }
+    .search-field code { background: transparent !important; border-color: var(--nimbus-nav-divider) !important; }
+    div[role="search"] > button { background: rgba(255, 255, 255, 0.04) !important; border-color: var(--nimbus-nav-divider) !important; color: var(--nimbus-nav-text) !important; box-shadow: none !important; }
+    div[role="search"] > button:hover { color: #fff !important; }
+
+    /* ---- Section headings (roots): white, like the app nav's section labels - */
+    .sidebar-subheading { margin-top: 20px; }
+    .sidebar-subheading button { color: #fff !important; }
+    .sidebar-subheading button svg { color: var(--nimbus-nav-text) !important; }
+    .sidebar-subheading button:hover, .sidebar-subheading button:focus-visible { background: rgba(255, 255, 255, 0.04) !important; }
+    .sidebar-subheading-action { color: var(--nimbus-nav-text) !important; }
+
+    /* ---- Items: grey at rest, white on hover, teal marker when selected ----- */
+    .sidebar-item { color: var(--nimbus-nav-text) !important; border-radius: 0 6px 6px 0 !important; transition: color 100ms linear, background-color 100ms linear; }
+    .sidebar-item a, .sidebar-item > button { color: inherit !important; }
+    .sidebar-item svg { color: currentColor !important; opacity: 0.9; }
+    .sidebar-item:hover, .sidebar-item:focus-within { background: rgba(255, 255, 255, 0.04) !important; color: #fff !important; }
+    .sidebar-item[data-selected="true"] {
+        background: rgba(55, 182, 183, 0.12) !important;
+        box-shadow: inset 4px 0 0 var(--nimbus-nav-active);
+        color: #fff !important; font-weight: 600;
+    }
+    .sidebar-item[data-selected="true"] svg { color: var(--nimbus-nav-active) !important; opacity: 1; }
+    /* The per-item "…" button (local dev only: "Open in editor") fades the item's text behind it with a
+       halo. Storybook colours that halo for a light sidebar, so give it the row's own colour:
+       #14171c = white 4% on the nav (hover row), #0f2126 = teal 12% on the nav (selected row). */
+    .sidebar-item [data-testid="context-menu"] { background: #14171c !important; box-shadow: 0 0 5px 5px #14171c !important; color: var(--nimbus-nav-text) !important; }
+    .sidebar-item [data-testid="context-menu"]:hover, .sidebar-item [data-testid="context-menu"]:focus-visible { color: #fff !important; }
+    .sidebar-item[data-selected="true"] [data-testid="context-menu"] { background: #0f2126 !important; box-shadow: 0 0 5px 5px #0f2126 !important; color: #fff !important; }
+    .sidebar-item a:focus-visible, .sidebar-item button:focus-visible { outline: 2px solid var(--nimbus-nav-active) !important; outline-offset: -2px; }
+
+    /* ---- Scrollbar, like the app nav ---------------------------------------- */
+    .sidebar-container, .sidebar-container * { scrollbar-color: var(--nimbus-nav-divider) transparent; }
+
+    /* ---- Dev-only panels at the foot of the sidebar stay legible on dark ---- */
+    #storybook-testing-module, #storybook-checklist-widget { border-color: var(--nimbus-nav-divider) !important; }
+</style>

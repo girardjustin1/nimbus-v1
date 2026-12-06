@@ -13,7 +13,6 @@ import {
 } from "@/components/application/metrics/metrics";
 
 /**
- * Application UI → Metrics
  *
  * Nimbus-themed metric cards. The theme is applied globally, so the sparklines,
  * featured icons, and trend indicators all pick up the Nimbus teal brand

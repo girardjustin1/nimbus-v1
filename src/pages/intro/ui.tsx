@@ -96,24 +96,36 @@ export const Lead = ({ children }: { children: ReactNode }) => (
     <div style={{ fontFamily: FONT, fontSize: 17, lineHeight: 1.6, color: BODY, margin: "8px 0 20px", maxWidth: 860 }}>{children}</div>
 );
 
-/** A screenshot in a plain browser window, so a picture of a screen reads as a screen. */
-export const BrowserFrame = ({ src, alt, style }: { src: string; alt: string; style?: CSSProperties }) => (
-    <div
+/**
+ * A screenshot on its own: rounded corners, a hairline and a soft shadow. For the small
+ * pictures (cards, timelines, style guide examples), where a device around the screen
+ * would leave the screen too small to read. Was a drawn browser window until 6 Dec 2026.
+ */
+export const Screenshot = ({ src, alt, style }: { src: string; alt: string; style?: CSSProperties }) => (
+    <img
+        src={src}
+        alt={alt}
         style={{
+            display: "block",
+            width: "100%",
             background: "#FFFFFF",
             border: `1px solid ${LINE}`,
             borderRadius: 10,
-            overflow: "hidden",
             boxShadow: "0 10px 30px rgba(16,24,40,0.12)",
             ...style,
         }}
-    >
-        <div style={{ display: "flex", gap: 5, padding: "7px 10px", background: "#F2F4F7", borderBottom: `1px solid ${LINE}` }} aria-hidden="true">
-            {["#F97066", "#FDB022", "#32D583"].map((c) => (
-                <span key={c} style={{ width: 8, height: 8, borderRadius: 99, background: c }} />
-            ))}
-        </div>
-        <img src={src} alt={alt} style={{ display: "block", width: "100%" }} />
+    />
+);
+
+/**
+ * A screen in a white desktop display, seen from the front on a light backdrop. For the
+ * large pictures on a section's front page (Hero, Feature). The files are in ./devices;
+ * how they are made is at the top of scripts/capture-device-screens.mjs.
+ */
+export const DeviceShot = ({ src, alt, style }: { src: string; alt: string; style?: CSSProperties }) => (
+    <div style={{ aspectRatio: "4 / 3", overflow: "hidden", borderRadius: 14, background: "#F1F8F8", border: `1px solid ${LINE}`, ...style }}>
+        {/* The render leaves a wide margin around the display; zoom in on the display so it fills the tile. */}
+        <img src={src} alt={alt} style={{ display: "block", width: "100%", height: "100%", objectFit: "cover", transform: "scale(1.4)", transformOrigin: "49% 52%" }} />
     </div>
 );
 
@@ -173,7 +185,7 @@ export const Hero = ({
                 {shots.map((s) => {
                     const frame = (
                         <>
-                            <BrowserFrame src={s.src} alt={s.label} />
+                            <DeviceShot src={s.src} alt={s.label} />
                             <div style={{ fontSize: 15, fontWeight: 700, color: INK, textAlign: "center", marginTop: 10 }}>{s.label}</div>
                         </>
                     );
@@ -289,7 +301,7 @@ export const ShotCard = ({ shot, eyebrow, title, body, note, href, cta, links = 
             rel="noreferrer"
             style={{ display: "block", background: "#F6F3F6", borderRadius: 12, padding: "18px 18px 0", overflow: "hidden", position: "relative" }}
         >
-            <BrowserFrame src={shot} alt={title} style={{ borderBottomLeftRadius: 0, borderBottomRightRadius: 0, borderBottom: "none" }} />
+            <Screenshot src={shot} alt={title} style={{ borderBottomLeftRadius: 0, borderBottomRightRadius: 0, borderBottom: "none" }} />
             {badge && (
                 <span
                     style={{
@@ -421,18 +433,9 @@ export const Feature = ({
                 </div>
             </div>
             <div>{actions}</div>
-            <div
-                style={{
-                    display: "grid",
-                    gridTemplateColumns: `repeat(${shots.length}, minmax(0, 1fr))`,
-                    gap: 16,
-                    background: "#F6F3F6",
-                    borderRadius: 14,
-                    padding: 16,
-                }}
-            >
+            <div style={{ display: "grid", gridTemplateColumns: `repeat(${shots.length}, minmax(0, 1fr))`, gap: 16 }}>
                 {shots.map((s) => (
-                    <BrowserFrame key={s.alt} src={s.src} alt={s.alt} style={{ boxShadow: "0 6px 16px rgba(16,24,40,0.1)" }} />
+                    <DeviceShot key={s.alt} src={s.src} alt={s.alt} />
                 ))}
             </div>
         </div>
@@ -512,7 +515,7 @@ export const Timeline = ({ items }: { items: Milestone[] }) => (
                                     </div>
                                 )}
                             </div>
-                            {m.shot && <BrowserFrame src={m.shot} alt={m.title} style={{ boxShadow: "0 6px 16px rgba(16,24,40,0.1)" }} />}
+                            {m.shot && <Screenshot src={m.shot} alt={m.title} style={{ boxShadow: "0 6px 16px rgba(16,24,40,0.1)" }} />}
                         </div>
                     </div>
                 );
@@ -585,7 +588,7 @@ export const Split = ({
         </div>
         <figure style={{ margin: 0, order: flip ? 1 : 2 }}>
             <div style={{ background: "#F6F3F6", borderRadius: 14, padding: 14 }}>
-                <BrowserFrame src={shot} alt={caption} />
+                <Screenshot src={shot} alt={caption} />
             </div>
             <figcaption style={{ fontSize: 15, color: MUTED, marginTop: 8, textAlign: "center" }}>{caption}</figcaption>
         </figure>

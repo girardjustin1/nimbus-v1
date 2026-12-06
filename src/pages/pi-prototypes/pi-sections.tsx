@@ -1,5 +1,8 @@
 import type { CSSProperties, ReactNode } from "react";
 import { DIM_VALUES, NEW_DIMS, NEW_METRICS, UNIT, VALUE_TAGS } from "../../../prototypes/performance-insights/v2/screens/reporting/insights/insights-data";
+import deviceKeyMetrics from "../intro/devices/app-v2-key-metrics.jpg";
+import deviceRealtime from "../intro/devices/app-v2-realtime.jpg";
+import deviceQuery from "../intro/devices/pi-v2-query.jpg";
 import { BODY, INK, LINE, MUTED, PINK_DARK, PINK_SOFT, TEAL_DARK, TEAL_SOFT, WARM, proto, story } from "../intro/tokens";
 import { CardGrid, Chip, Cta, CtaRow, Feature, Hero, PageHeader, ShotCard } from "../intro/ui";
 import heroArt from "../transition/art/hero-panels.jpg";
@@ -7,9 +10,6 @@ import stackArt from "../transition/art/hero-stack.jpg";
 import { AUCTION_SPEC, CONSTRAINTS, HEARD, MOBBIN_COLLECTION, PATTERNS, TIERS } from "./research";
 import { CONCEPTS, type Concept, GROUPS, REACH_NOTE, type Reach } from "./round-2";
 import shotV1 from "./screens/pi-v1.jpg";
-import shotKeyMetrics from "./screens/pi-v2-key-metrics.jpg";
-import shotQuery from "./screens/pi-v2-query.jpg";
-import shotRealtime from "./screens/pi-v2-realtime.jpg";
 
 /**
  * Storybook › Prototypes › Performance Insights: the rounds (same shape as the DAS rounds
@@ -70,9 +70,9 @@ export const PiHero = () => (
             </CtaRow>
         }
         shots={[
-            { src: shotQuery, label: "Performance Insights today", href: proto(V2, "pi-query") },
-            { src: shotRealtime, label: "Realtime dashboard" },
-            { src: shotKeyMetrics, label: "Key metrics" },
+            { src: deviceQuery, label: "Performance Insights today", href: proto(V2, "pi-query") },
+            { src: deviceRealtime, label: "Realtime dashboard" },
+            { src: deviceKeyMetrics, label: "Key metrics" },
         ]}
         caption="Round 2 starts from the full application with the Round 1 styles; its prototype holds only Performance Insights, the control every concept is judged against. Sample data."
     />
@@ -95,8 +95,8 @@ export const RoundTwo = () => (
             </CtaRow>
         }
         shots={[
-            { src: shotQuery, alt: "Round 2, Performance Insights as it is today" },
-            { src: shotRealtime, alt: "Round 2, the realtime dashboard it replaces" },
+            { src: deviceQuery, alt: "Round 2, Performance Insights as it is today" },
+            { src: deviceRealtime, alt: "Round 2, the realtime dashboard it replaces" },
         ]}
     />
 );

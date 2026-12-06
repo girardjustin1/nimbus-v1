@@ -4,7 +4,6 @@ import { MessageChatCircle } from "@untitledui/icons";
 import { AvatarNotification, IconNotification, ImageNotification } from "@/components/application/notifications/notifications";
 
 /**
- * Application UI → Notifications
  *
  * Nimbus-themed toast notifications. These render with the Nimbus theme out of
  * the box — supply a title/content, an optional confirm action, and an

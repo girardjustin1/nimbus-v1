@@ -2,7 +2,6 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Toggle } from "@/components/base/toggle/toggle";
 
 /**
- * Components → Toggle
  * Staging's look (27 Oct): on is a pink track with a white check and a pink-ringed knob; off is a light grey track with a white ✕ and a grey-ringed knob.
  */
 const meta = {

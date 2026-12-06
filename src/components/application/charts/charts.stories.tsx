@@ -3,7 +3,6 @@ import { Area, AreaChart, Bar, BarChart, CartesianGrid, Legend, Line, LineChart,
 import { ChartActiveDot, ChartLegendContent, ChartTooltipContent } from "@/components/application/charts/charts-base";
 
 /**
- * Application UI → Charts
  *
  * Recharts-based charts wired up with the Nimbus chart helpers
  * (`ChartTooltipContent`, `ChartLegendContent`, `ChartActiveDot`). Series colors

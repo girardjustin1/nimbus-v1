@@ -1,9 +1,9 @@
 import type { CSSProperties, ReactNode } from "react";
+import deviceV1 from "../intro/devices/app-realtime.jpg";
+import deviceV2 from "../intro/devices/app-v2-realtime.jpg";
 import { BODY, INK, LINE, MUTED, PINK_DARK, PINK_SOFT, TEAL_DARK, TEAL_SOFT, WARM, proto, story } from "../intro/tokens";
 import { Callout, CardGrid, Chip, Cta, CtaRow, Eyebrow, Hero, MiniCard, More, PageHeader, Points, type StepItem, Steps } from "../intro/ui";
 import stepsArt from "./art/hero-steps.jpg";
-import screenV1 from "./art/screen-v1.jpg";
-import screenV2 from "./art/screen-v2.jpg";
 import { BOARD, ITEMS, type Kind, type Owner, ROUNDS, STEPS, type Status, type TransitionItem } from "./data";
 
 /**
@@ -104,8 +104,8 @@ export const TransitionHeader = () => (
             </CtaRow>
         }
         shots={[
-            { src: screenV1, label: "Before Round 1 · v1", href: proto(APP, "realtime") },
-            { src: screenV2, label: "With Round 1 · v2", href: proto(APP_V2, "realtime") },
+            { src: deviceV1, label: "Before Round 1 · v1", href: proto(APP, "realtime") },
+            { src: deviceV2, label: "With Round 1 · v2", href: proto(APP_V2, "realtime") },
         ]}
         caption="The realtime dashboard in the full application, before and after the first list. Sample data."
     />

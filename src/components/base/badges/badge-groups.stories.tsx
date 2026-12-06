@@ -2,7 +2,6 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { BadgeGroup } from "@/components/base/badges/badge-groups";
 
 /**
- * Components → Badge Groups
  * Badge + label combos (e.g. announcement pills). brand = Nimbus pink.
  */
 const meta = {

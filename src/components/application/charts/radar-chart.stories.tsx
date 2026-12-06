@@ -3,7 +3,6 @@ import { Legend, PolarAngleAxis, PolarGrid, Radar, RadarChart, ResponsiveContain
 import { ChartLegendContent, ChartTooltipContent } from "@/components/application/charts/charts-base";
 
 /**
- * Application UI → Radar Charts
  *
  * Recharts-based radar charts wired up with the Nimbus chart helpers
  * (`ChartTooltipContent`, `ChartLegendContent`). Series colors reference the brand

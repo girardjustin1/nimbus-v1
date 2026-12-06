@@ -2,7 +2,6 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { FileUpload, FileUploadDropZone } from "@/components/application/file-upload/file-upload-base";
 
 /**
- * Application UI → File Upload
  *
  * Nimbus-themed file upload. `FileUpload.DropZone` is the drop target; files in
  * progress are rendered with `FileUpload.ListItemProgressBar` or

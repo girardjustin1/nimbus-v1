@@ -6,7 +6,6 @@ import { BadgeWithDot } from "@/components/base/badges/badges";
 import { Table, TableCard, TableRowActionsDropdown } from "@/components/application/table/table";
 
 /**
- * Application UI → Table
  *
  * Nimbus-themed sortable data table. The TableCard + Table compound components
  * render with the Nimbus theme out of the box. Click a sortable column header to

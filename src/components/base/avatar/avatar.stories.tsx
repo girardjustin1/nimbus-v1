@@ -2,8 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Avatar } from "@/components/base/avatar/avatar";
 
 /**
- * Foundations → Avatars
- * Author avatars used in blog cards and post bylines.
+ * A person or an account, shown as a photo, initials or an icon.
  */
 const meta = {
     title: "Design System/Base Components/Avatars",

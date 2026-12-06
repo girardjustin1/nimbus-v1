@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 /**
- * Foundations → Typography
  * The Nimbus type scale from the Figma token export (6. Typography), wired into
  * `theme.css` and rendered here via the Tailwind text-* classes so the samples
  * always reflect the theme. Proxima Nova throughout.

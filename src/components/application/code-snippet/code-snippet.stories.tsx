@@ -3,7 +3,6 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { CodeSnippet } from "@/components/application/code-snippet/code-snippet";
 
 /**
- * Application UI → Code Snippet
  *
  * Nimbus-themed code snippet. Syntax highlighting is produced client-side by
  * shiki: pass the raw source via the `code` prop and the language via

@@ -2,8 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Badge } from "@/components/base/badges/badges";
 
 /**
- * Foundations → Badges
- * Category tags / labels used throughout the blog UI (article categories, etc.).
+ * Small labels for a status or a category.
  */
 const meta = {
     title: "Design System/Base Components/Badges",

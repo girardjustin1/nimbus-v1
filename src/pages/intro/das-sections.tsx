@@ -1,14 +1,14 @@
 import dasArt from "./art/hero-das.jpg";
+import deviceV6Campaigns from "./devices/das-v6-campaigns.jpg";
+import deviceV6Performance from "./devices/das-v6-performance.jpg";
+import deviceV6Setup from "./devices/das-v6-setup.jpg";
+import deviceV6 from "./devices/das-v6.jpg";
 import shotStudio from "./screens/das-studio.jpg";
 import shotV1 from "./screens/das-v1.jpg";
 import shotV2 from "./screens/das-v2.jpg";
 import shotV3 from "./screens/das-v3.jpg";
 import shotV4 from "./screens/das-v4.jpg";
 import shotV5 from "./screens/das-v5.jpg";
-import shotV6Campaigns from "./screens/das-v6-campaigns.jpg";
-import shotV6Performance from "./screens/das-v6-performance.jpg";
-import shotV6Setup from "./screens/das-v6-setup.jpg";
-import shotV6 from "./screens/das-v6.jpg";
 import { proto, story } from "./tokens";
 import { CardGrid, Cta, CtaRow, Feature, Hero, ShotCard } from "./ui";
 
@@ -37,9 +37,9 @@ export const DasHero = () => (
             </CtaRow>
         }
         shots={[
-            { src: shotV6Setup, label: "Campaign setup", href: proto(V6, "setup-ready") },
-            { src: shotV6Campaigns, label: "Manage campaigns", href: proto(V6, "campaigns") },
-            { src: shotV6, label: "Campaign overview", href: proto(V6, "view-a-at-risk") },
+            { src: deviceV6Setup, label: "Campaign setup", href: proto(V6, "setup-ready") },
+            { src: deviceV6Campaigns, label: "Manage campaigns", href: proto(V6, "campaigns") },
+            { src: deviceV6, label: "Campaign overview", href: proto(V6, "view-a-at-risk") },
         ]}
         caption="Live screens from Round 6, the current round. Every deal, campaign and figure is fictional."
     />
@@ -64,8 +64,8 @@ export const RoundSix = () => (
             </CtaRow>
         }
         shots={[
-            { src: shotV6, alt: "Round 6, a campaign's Delivery chart with requests and active users" },
-            { src: shotV6Performance, alt: "Round 6, Full performance" },
+            { src: deviceV6, alt: "Round 6, a campaign's Delivery chart with requests and active users" },
+            { src: deviceV6Performance, alt: "Round 6, Full performance" },
         ]}
     />
 );
